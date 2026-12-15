@@ -80,6 +80,7 @@ struct HigherOrLowerView: View {
         // Add one to the score if the guess was right.
         if nextCard > game.cards[game.position] {
             game.score += 1
+            game.message = "Right! The card is \(nextCard)!"
         }
             game.position += 1
     }
@@ -90,11 +91,19 @@ struct HigherOrLowerView: View {
         // Add one to the score if the guess was right.
         if nextCard < game.cards[game.position] {
             game.score += 1
-        }
+            game.message = "Right! The card is \(nextCard)!"
+            
+        } else {
+                game.message = "Wrong. The card is \(nextCard)"
+            }
         game.position += 1
+        if !game.hasNextCard {
+            game.message = "Game Over. Your score is \(game.score)"
+            }
+        }
     }
     
-}
+
 
 
 #Preview {
