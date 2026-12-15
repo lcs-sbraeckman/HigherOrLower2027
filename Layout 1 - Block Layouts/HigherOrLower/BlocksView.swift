@@ -9,15 +9,17 @@ struct BlocksView: View {
  
             // A row: one view at each end.
             HStack {
-                Text("Top left")
-                Spacer()
-                Text("Top right")
+                Rectangle()
+                    .foregroundStyle(Color.red)
+                Rectangle()
+                    .foregroundStyle(Color.white)
+                Rectangle()
+                    .foregroundStyle(Color.blue)
             }
- 
-            // Pushes the row up and Bottom down.
-            Spacer()
- 
-            Text("Bottom")
+            
+            Text("France")
+                .bold()
+                .font(.largeTitle)
  
         }
         .padding()
