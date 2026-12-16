@@ -11,6 +11,11 @@ struct HigherOrLowerView: View {
 
     // MARK: - Stored properties
 
+    // Three decks. New Game deals one of them, chosen at random.
+    let deckOne: [Int] = [7, 3, 10, 1, 8, 12, 5, 9, 2, 11]
+    let deckTwo: [Int] = [4, 9, 6, 13, 2, 8, 11, 5, 1, 10]
+    let deckThree: [Int] = [10, 6, 2, 12, 7, 3, 9, 13, 4, 8]
+    
     // The game this screen shows. The screen remembers it.
     @State var game: Game = Game(
         cards: [7, 3, 10, 1, 8, 12, 5, 9, 2, 11],
@@ -45,7 +50,7 @@ struct HigherOrLowerView: View {
     
     // This defines the user interface
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 15) {
 
             // The title and the score, pushed apart.
             HStack {
@@ -92,7 +97,10 @@ struct HigherOrLowerView: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(!game.hasNextCard)
             }
-
+            Button("New Game") {
+                startNewGame()
+            }
+            
         }
         .padding()
         .frame(width: 420, height: 480)
@@ -129,6 +137,28 @@ struct HigherOrLowerView: View {
             game.message = "Game over. Your score is \(game.score)."
         }
     }
+    
+    // Runs when the player clicks New Game.
+    // Chooses one of the three decks at random, and starts a new game with it.
+    func startNewGame() {
+        let deckNumber: Int = Int.random(in: 1...3)
+        var newCards: [Int] = deckOne
+        // Use deckTwo when deckNumber is 2, and deckThree when it is 3.
+        if deckNumber == 2 {
+            newCards = deckTwo
+        }
+            else if deckNumber == 3 {
+                newCards = deckThree
+            }
+        
+        game = Game(
+            cards: newCards,
+            position: 0,
+            score: 0,
+            message: "Will the next card be higher or lower?"
+        )
+    }
+    
 }
 
 #Preview {
